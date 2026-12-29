@@ -63,6 +63,10 @@
 		DC0F20000000000000010003 /* PullStreamDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F20000000000000000003 /* PullStreamDecoder.swift */; };
 		DC0F20000000000000010004 /* ImageReferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F20000000000000000004 /* ImageReferenceTests.swift */; };
 		DC0F20000000000000010005 /* PullStreamDecoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F20000000000000000005 /* PullStreamDecoderTests.swift */; };
+		DC0F30000000000000010001 /* RunBlocking.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000001 /* RunBlocking.swift */; };
+		DC0F30000000000000010002 /* LineBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000002 /* LineBuffer.swift */; };
+		DC0F30000000000000010003 /* LineBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000003 /* LineBufferTests.swift */; };
+		DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000004 /* RunBlockingTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -135,6 +139,10 @@
 		DC0F20000000000000000003 /* PullStreamDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullStreamDecoder.swift; sourceTree = "<group>"; };
 		DC0F20000000000000000004 /* ImageReferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageReferenceTests.swift; sourceTree = "<group>"; };
 		DC0F20000000000000000005 /* PullStreamDecoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullStreamDecoderTests.swift; sourceTree = "<group>"; };
+		DC0F30000000000000000001 /* RunBlocking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunBlocking.swift; sourceTree = "<group>"; };
+		DC0F30000000000000000002 /* LineBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineBuffer.swift; sourceTree = "<group>"; };
+		DC0F30000000000000000003 /* LineBufferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineBufferTests.swift; sourceTree = "<group>"; };
+		DC0F30000000000000000004 /* RunBlockingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunBlockingTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -174,6 +182,8 @@
 			isa = PBXGroup;
 			children = (
 				DC0F20000000000000000005 /* PullStreamDecoderTests.swift */,
+				DC0F30000000000000000004 /* RunBlockingTests.swift */,
+				DC0F30000000000000000003 /* LineBufferTests.swift */,
 				DC0F20000000000000000004 /* ImageReferenceTests.swift */,
 			);
 			path = DocMonitorTests;
@@ -231,6 +241,8 @@
 				DBD6B5C63057095300C8E719 /* DockerBuildService.swift */,
 				DBD6B56C3046714D00C8E719 /* ComposeService.swift */,
 				DBD6B4E8304285B300C8E719 /* DockerClient.swift */,
+				DC0F30000000000000000002 /* LineBuffer.swift */,
+				DC0F30000000000000000001 /* RunBlocking.swift */,
 				DC0F20000000000000000003 /* PullStreamDecoder.swift */,
 				DC0F20000000000000000002 /* ChunkedDecoder.swift */,
 				DB0A80733096D50300A57C5A /* DockerEnvironment.swift */,
@@ -454,6 +466,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC0F20000000000000010005 /* PullStreamDecoderTests.swift in Sources */,
+				DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */,
+				DC0F30000000000000010003 /* LineBufferTests.swift in Sources */,
 				DC0F20000000000000010004 /* ImageReferenceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -506,6 +520,8 @@
 				DBD6B50830428BC800C8E719 /* ServicesViewModel.swift in Sources */,
 				DB0A80703096805500A57C5A /* GeneralPreferencesView.swift in Sources */,
 				DBD6B50930428BC800C8E719 /* DockerClient.swift in Sources */,
+				DC0F30000000000000010002 /* LineBuffer.swift in Sources */,
+				DC0F30000000000000010001 /* RunBlocking.swift in Sources */,
 				DC0F20000000000000010003 /* PullStreamDecoder.swift in Sources */,
 				DC0F20000000000000010002 /* ChunkedDecoder.swift in Sources */,
 				DBD6B5E13064852400C8E719 /* UnixSocket.swift in Sources */,

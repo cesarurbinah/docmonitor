@@ -1,7 +1,7 @@
 import Foundation
 import AppKit
 
-class ComposeService {
+nonisolated final class ComposeService: Sendable {
 
     static let shared = ComposeService()
 
@@ -67,7 +67,7 @@ class ComposeService {
     }
 }
 
-enum ComposeError: Error, LocalizedError {
+nonisolated enum ComposeError: Error, LocalizedError {
     case commandFailed(String)
 
     var errorDescription: String? {

@@ -1,8 +1,14 @@
 import Foundation
 
-class DockerBuildService {
+nonisolated struct DockerBuildService {
 
-    func build(imageName: String, contextPath: String, onOutput: @escaping @MainActor (String) -> Void) throws {
+    func build(imageName: String, contextPath: String, onOutput: @escaping @MainActor (String) -> Void) async throws {
+        try await runBlocking {
+            try Self.runBuild(imageName: imageName, contextPath: contextPath, onOutput: onOutput)
+        }
+    }
+
+    private static func runBuild(imageName: String, contextPath: String, onOutput: @escaping @MainActor (String) -> Void) throws {
         let process = Process()
         let pipe    = Pipe()
 
@@ -26,43 +32,35 @@ class DockerBuildService {
         env["DOCKER_HOST"] = DockerEnvironment.dockerHost
         process.environment = env
 
-        let throttleQueue               = DispatchQueue(label: "docmonitor.build-output-throttle")
-        var pendingOutput               = ""
-        var lastFlush                   = Date.distantPast
-        let flushInterval: TimeInterval = 0.1
+        try process.run()
 
-        func flushPendingOutput() {
-            guard !pendingOutput.isEmpty else { return }
-            let text      = pendingOutput
-            pendingOutput = ""
-            lastFlush     = Date()
-            Task { @MainActor in onOutput(text) }
-        }
+        var lines = LineBuffer()
+        while true {
+            // Blocks until there is output; empty means the pipe is closed and fully drained
+            let data = pipe.fileHandleForReading.availableData
+            guard !data.isEmpty else { break }
 
-        pipe.fileHandleForReading.readabilityHandler = { handle in
-            let data = handle.availableData
-            guard !data.isEmpty else { return }
-            let chunk = String(data: data, encoding: .utf8) ?? ""
-
-            throttleQueue.sync {
-                pendingOutput += chunk
-                if Date().timeIntervalSince(lastFlush) >= flushInterval {
-                    flushPendingOutput()
-                }
+            if let text = lines.append(data) {
+                deliver(text, to: onOutput)
+                Thread.sleep(forTimeInterval: 0.1)    // batch output instead of flooding the UI
             }
         }
-
-        try process.run()
+        deliver(lines.flush(), to: onOutput)
         process.waitUntilExit()
-        pipe.fileHandleForReading.readabilityHandler = nil
-
-        throttleQueue.sync { flushPendingOutput() }
 
         if process.terminationStatus != 0 {
             throw DockerError.requestFailed("Build exited with code \(process.terminationStatus)")
         }
     }
     
+    // The main queue is FIFO, so output arrives in order and before `build` returns
+    private static func deliver(_ text: String, to onOutput: @escaping @MainActor (String) -> Void) {
+        guard !text.isEmpty else { return }
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated { onOutput(text) }
+        }
+    }
+
     func dockerfileExists(at path: String) -> Bool {
         let url = URL(fileURLWithPath: path).appendingPathComponent("Dockerfile")
         return FileManager.default.fileExists(atPath: url.path)

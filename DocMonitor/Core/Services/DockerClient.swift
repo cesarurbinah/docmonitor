@@ -116,7 +116,7 @@ class DockerClient {
         }
         let request = "POST /images/create?\(reference.pullQuery) HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"
 
-        try await performBlocking {
+        try await runBlocking {
             let fd = try self.openDockerSocket()
             defer { close(fd) }
 
@@ -146,7 +146,7 @@ class DockerClient {
         return response.status == 200
     }
 
-    private func sendRequest(_ httpRequest: String, timeout: Int? = nil) throws -> Data {
+    private nonisolated func sendRequest(_ httpRequest: String, timeout: Int? = nil) throws -> Data {
         let fd = try openDockerSocket()
         defer { close(fd) }
         if let timeout { UnixSocket.setTimeout(timeout, on: fd) }
@@ -171,7 +171,7 @@ class DockerClient {
         return response
     }
     
-    private func openDockerSocket() throws -> Int32 {
+    private nonisolated func openDockerSocket() throws -> Int32 {
         do {
             return try DockerEnvironment.connect().fd
         } catch UnixSocketError.notFound {
@@ -218,14 +218,6 @@ class DockerClient {
         }
     }
     
-    private func performBlocking<T: Sendable>(
-        _ work: @escaping @Sendable () throws -> T
-    ) async throws -> T {
-        try await Task.detached(priority: .userInitiated) {
-            try work()
-        }.value
-    }
-    
     // HTTP response
     private nonisolated struct HTTPResponse {
         let status: Int
@@ -264,7 +256,7 @@ class DockerClient {
     }
 
     private func send(_ httpRequest: String, timeout: Int? = nil) async throws -> HTTPResponse {
-        let raw = try await performBlocking { try self.sendRequest(httpRequest, timeout: timeout) }
+        let raw = try await runBlocking { try self.sendRequest(httpRequest, timeout: timeout) }
         return try Self.parse(raw)
     }
 

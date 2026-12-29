@@ -213,14 +213,6 @@ struct ContentView: View {
                     buildExpanded = false
                     buildVM.reset()
                 }
-            }
-        }
-        .onChange(of: buildVM.buildSuccess) { _, success in
-            if success {
-                withAnimation(.spring(duration: 0.35, bounce: 0.15)) {
-                    buildExpanded = false
-                    buildVM.reset()
-                }
                 Task { await imagesVM.refresh() }
             }
         }

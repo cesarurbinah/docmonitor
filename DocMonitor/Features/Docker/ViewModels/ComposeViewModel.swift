@@ -53,10 +53,6 @@ class ComposeViewModel {
 
     private let composeService = ComposeService.shared
 
-    private func performBlocking<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
-        await Task.detached(priority: .userInitiated, operation: work).value
-    }
-    
     @MainActor
     func persistProjects() {
         ComposeProjectStore.save(Array(manualPaths))
@@ -86,11 +82,11 @@ class ComposeViewModel {
         NSApp.setActivationPolicy(.regular)
 
         let service = composeService
-        let failure: String? = await performBlocking {
-            do { try service.up(project: project); return nil }
-            catch { return error.localizedDescription }
+        do {
+            try await runBlocking { try service.up(project: project) }
+        } catch {
+            self.error = error.localizedDescription
         }
-        if let failure { error = failure }
 
         try? await Task.sleep(nanoseconds: DockerSettleDelay.composeUp)
         NSApp.setActivationPolicy(.accessory)
@@ -104,11 +100,11 @@ class ComposeViewModel {
         error = nil
 
         let service = composeService
-        let failure: String? = await performBlocking {
-            do { try service.down(project: project); return nil }
-            catch { return error.localizedDescription }
+        do {
+            try await runBlocking { try service.down(project: project) }
+        } catch {
+            self.error = error.localizedDescription
         }
-        if let failure { error = failure }
 
         try? await Task.sleep(nanoseconds: DockerSettleDelay.composeDown)
         await refresh()

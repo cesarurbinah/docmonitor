@@ -63,17 +63,12 @@ class BuildViewModel {
         buildSuccess = false
 
         do {
-            try await Task.detached(priority: .userInitiated) {
-                try await self.buildService.build(
-                    imageName: self.imageName,
-                    contextPath: self.contextPath
-                ) { output in
-                    self.buildOutput += output
-                    if self.buildOutput.count > Self.maxDisplayedOutputLength {
-                        self.buildOutput = String(self.buildOutput.suffix(Self.maxDisplayedOutputLength))
-                    }
+            try await buildService.build(imageName: imageName, contextPath: contextPath) { output in
+                self.buildOutput += output
+                if self.buildOutput.count > Self.maxDisplayedOutputLength {
+                    self.buildOutput = String(self.buildOutput.suffix(Self.maxDisplayedOutputLength))
                 }
-            }.value
+            }
             isBuilding   = false
             buildSuccess = true
         } catch {

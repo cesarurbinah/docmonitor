@@ -68,3 +68,6 @@ build/
 *.ipa
 *.dSYM.zip
 *.dSYM
+
+# Patch files
+*.patch

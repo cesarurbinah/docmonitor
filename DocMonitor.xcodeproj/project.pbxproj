@@ -23,6 +23,7 @@
 		DB0A80883097D22A00A57C5A /* ComposePreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0A80873097D22A00A57C5A /* ComposePreferencesView.swift */; };
 		DB0A808C309C24BC00A57C5A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DB0A808B309C24BC00A57C5A /* AppIcon.icon */; };
 		DB85982330B8E7F50055A687 /* CardSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB85982230B8E7F50055A687 /* CardSurface.swift */; };
+		DB85983330E448CD0055A687 /* DocMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB85983130E448CD0055A687 /* DocMonitorTests.swift */; };
 		DBB0E50D30A77B140067CE9D /* CenterUnderStatusItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB0E50C30A77B140067CE9D /* CenterUnderStatusItem.swift */; };
 		DBD6B4FD3042894200C8E719 /* DocMonitorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD6B4FA3042894200C8E719 /* DocMonitorApp.swift */; };
 		DBD6B4FF30428A3A00C8E719 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD6B4FE30428A3A00C8E719 /* ContentView.swift */; };
@@ -60,6 +61,16 @@
 		DBD6B5E3306718BF00C8E719 /* DockerSettleDelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD6B5E2306718BF00C8E719 /* DockerSettleDelay.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		DB85982C30E448C30055A687 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBD6B43D304222E900C8E719 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBD6B444304222E900C8E719;
+			remoteInfo = DocMonitor;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		DB0A80673092CA7200A57C5A /* DocMonitor-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "DocMonitor-Info.plist"; sourceTree = "<group>"; };
 		DB0A806D3096793B00A57C5A /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
@@ -78,6 +89,8 @@
 		DB0A80873097D22A00A57C5A /* ComposePreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposePreferencesView.swift; sourceTree = "<group>"; };
 		DB0A808B309C24BC00A57C5A /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		DB85982230B8E7F50055A687 /* CardSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSurface.swift; sourceTree = "<group>"; };
+		DB85982830E448C30055A687 /* DocMonitorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DocMonitorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB85983130E448CD0055A687 /* DocMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocMonitorTests.swift; sourceTree = "<group>"; };
 		DBB0E50C30A77B140067CE9D /* CenterUnderStatusItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenterUnderStatusItem.swift; sourceTree = "<group>"; };
 		DBD6B445304222E900C8E719 /* DocMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DocMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DBD6B4E43042855700C8E719 /* DockerError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockerError.swift; sourceTree = "<group>"; };
@@ -117,6 +130,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		DB85982530E448C30055A687 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DBD6B442304222E900C8E719 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -142,11 +162,20 @@
 			path = Preferences;
 			sourceTree = "<group>";
 		};
+		DB85983230E448CD0055A687 /* DocMonitorTests */ = {
+			isa = PBXGroup;
+			children = (
+				DB85983130E448CD0055A687 /* DocMonitorTests.swift */,
+			);
+			path = DocMonitorTests;
+			sourceTree = "<group>";
+		};
 		DBD6B43C304222E900C8E719 = {
 			isa = PBXGroup;
 			children = (
 				DB0A80673092CA7200A57C5A /* DocMonitor-Info.plist */,
 				DBD6B4DD3042849900C8E719 /* DocMonitor */,
+				DB85983230E448CD0055A687 /* DocMonitorTests */,
 				DBD6B446304222E900C8E719 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -155,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				DBD6B445304222E900C8E719 /* DocMonitor.app */,
+				DB85982830E448C30055A687 /* DocMonitorTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -309,6 +339,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		DB85982730E448C30055A687 /* DocMonitorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB85982E30E448C30055A687 /* Build configuration list for PBXNativeTarget "DocMonitorTests" */;
+			buildPhases = (
+				DB85982430E448C30055A687 /* Sources */,
+				DB85982530E448C30055A687 /* Frameworks */,
+				DB85982630E448C30055A687 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DB85982D30E448C30055A687 /* PBXTargetDependency */,
+			);
+			name = DocMonitorTests;
+			packageProductDependencies = (
+			);
+			productName = DocMonitorTests;
+			productReference = DB85982830E448C30055A687 /* DocMonitorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		DBD6B444304222E900C8E719 /* DocMonitor */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = DBD6B450304222EA00C8E719 /* Build configuration list for PBXNativeTarget "DocMonitor" */;
@@ -335,9 +385,13 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2650;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2650;
 				TargetAttributes = {
+					DB85982730E448C30055A687 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = DBD6B444304222E900C8E719;
+					};
 					DBD6B444304222E900C8E719 = {
 						CreatedOnToolsVersion = 26.5;
 					};
@@ -358,11 +412,19 @@
 			projectRoot = "";
 			targets = (
 				DBD6B444304222E900C8E719 /* DocMonitor */,
+				DB85982730E448C30055A687 /* DocMonitorTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		DB85982630E448C30055A687 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DBD6B443304222E900C8E719 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -375,6 +437,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		DB85982430E448C30055A687 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB85983330E448CD0055A687 /* DocMonitorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DBD6B441304222E900C8E719 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -433,7 +503,55 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		DB85982D30E448C30055A687 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBD6B444304222E900C8E719 /* DocMonitor */;
+			targetProxy = DB85982C30E448C30055A687 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		DB85982F30E448C30055A687 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cessadev.DocMonitorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DocMonitor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DocMonitor";
+			};
+			name = Debug;
+		};
+		DB85983030E448C30055A687 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cessadev.DocMonitorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DocMonitor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DocMonitor";
+			};
+			name = Release;
+		};
 		DBD6B44E304222EA00C8E719 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -625,6 +743,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		DB85982E30E448C30055A687 /* Build configuration list for PBXNativeTarget "DocMonitorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB85982F30E448C30055A687 /* Debug */,
+				DB85983030E448C30055A687 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		DBD6B440304222E900C8E719 /* Build configuration list for PBXProject "DocMonitor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

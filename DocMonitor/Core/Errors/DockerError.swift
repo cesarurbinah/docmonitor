@@ -1,6 +1,6 @@
 import Foundation
 
-enum DockerError: Error, LocalizedError {
+nonisolated enum DockerError: Error, LocalizedError {
     case socketNotFound
     case connectionFailed
     case emptyResponse

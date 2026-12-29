@@ -16,7 +16,7 @@
 
 - **Contenedores:** listar, iniciar, detener y eliminar.
 - **Consola:** abre una terminal dentro de un contenedor desde la barra de menús.
-- **Imágenes:** listar, descargar (pull), eliminar y construir desde un Dockerfile.
+- **Imágenes:** listar, descargar (pull; `latest` si no indicas tag), eliminar y construir desde un Dockerfile.
 - **Creación de contenedores:** crea un contenedor directamente desde una imagen.
 - **Docker Compose:** `up` y `down` de proyectos, añadirlos manualmente y conservarlos entre sesiones (opcional).
 - **Preferencias:** intervalo de actualización, abrir al iniciar sesión, rutas del socket y del CLI de Docker, shell de la consola, política de reinicio por defecto, visibilidad de imágenes sin etiqueta y de contenedores detenidos, y búsqueda de actualizaciones.

@@ -111,8 +111,10 @@ class DockerClient {
     }
     
     func pullImage(name: String, onProgress: @escaping @MainActor (String) -> Void) async throws {
-        let encoded = name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? name
-        let request = "POST /images/create?fromImage=\(encoded) HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"
+        guard let reference = ImageReference(name) else {
+            throw DockerError.requestFailed("Invalid image reference '\(name)'")
+        }
+        let request = "POST /images/create?\(reference.pullQuery) HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"
 
         try await performBlocking {
             let fd = try self.openDockerSocket()
@@ -123,65 +125,16 @@ class DockerClient {
                 throw DockerError.connectionFailed
             }
 
-            var headerBuffer = Data()
-            var bigBuffer    = [UInt8](repeating: 0, count: 4096)
-            let separator    = Data("\r\n\r\n".utf8)
-
-            while !headerBuffer.contains(separator) {
-                let n = read(fd, &bigBuffer, bigBuffer.count)
+            var decoder = PullStreamDecoder()
+            var buffer  = [UInt8](repeating: 0, count: 4096)
+            while !decoder.isComplete {
+                let n = read(fd, &buffer, buffer.count)
                 if n <= 0 { break }
-                headerBuffer.append(contentsOf: bigBuffer[..<n])
-            }
-
-            // A non-200 here means the pull never started (e.g. 404 repository not found)
-            let head   = String(data: headerBuffer, encoding: .utf8) ?? ""
-            let status = Self.statusCode(inHead: head)
-            guard status == 200 else {
-                var rest = Data()
-                while true {
-                    let n = read(fd, &bigBuffer, bigBuffer.count)
-                    if n <= 0 { break }
-                    rest.append(contentsOf: bigBuffer[..<n])
-                }
-                let body = headerBuffer.range(of: separator).map { headerBuffer[$0.upperBound...] } ?? Data()
-                let raw  = String(data: body + rest, encoding: .utf8) ?? ""
-                let message = raw
-                    .components(separatedBy: "\n")
-                    .compactMap { line -> String? in
-                        guard let data = line.data(using: .utf8) else { return nil }
-                        return (try? Self.jsonDecoder.decode(PullProgressEvent.self, from: data))?.message
-                    }
-                    .first
-                throw DockerError.requestFailed(message ?? "Docker returned status \(status)")
-            }
-
-            var pullFailure: String?
-            var lineBuffer = ""
-            var readBuf    = [UInt8](repeating: 0, count: 512)
-            while true {
-                let n = read(fd, &readBuf, readBuf.count)
-                if n <= 0 { break }
-                lineBuffer += String(bytes: readBuf[..<n], encoding: .utf8) ?? ""
-
-                while let newline = lineBuffer.firstIndex(of: "\n") {
-                    let line = String(lineBuffer[..<newline]).trimmingCharacters(in: .whitespaces)
-                    lineBuffer = String(lineBuffer[lineBuffer.index(after: newline)...])
-
-                    guard line.hasPrefix("{"),
-                          let data  = line.data(using: .utf8),
-                          let event = try? Self.jsonDecoder.decode(PullProgressEvent.self, from: data) else { continue }
-
-                    if let failure = event.error {
-                        pullFailure = failure          // mid-stream failure arrives as {"error": ...}
-                    } else if let status = event.status {
-                        let progress = event.progress ?? ""
-                        let msg      = progress.isEmpty ? status : "\(status) \(progress)"
-                        Task { @MainActor in onProgress(msg) }
-                    }
+                for message in decoder.consume(Data(buffer[..<n])) {
+                    Task { @MainActor in onProgress(message) }
                 }
             }
-
-            if let pullFailure { throw DockerError.requestFailed(pullFailure) }
+            try decoder.finish()
         }
     }
     
@@ -191,39 +144,6 @@ class DockerClient {
             return false
         }
         return response.status == 200
-    }
-
-    // One line of the streaming `/images/create` response: progress, a mid-stream error, or an HTTP-level message
-    private nonisolated struct PullProgressEvent: Decodable {
-        let status: String?
-        let progress: String?
-        let error: String?
-        let message: String?
-    }
-
-    private static func decodeChunked(_ data: Data) -> Data {
-        var result = Data()
-        var index  = data.startIndex
-        let crlf   = Data("\r\n".utf8)
-
-        while index < data.endIndex {
-            guard let lineEnd = data.range(of: crlf, in: index..<data.endIndex) else { break }
-
-            let sizeLine = String(data: data[index..<lineEnd.lowerBound], encoding: .utf8)?
-                .trimmingCharacters(in: .whitespaces) ?? ""
-            let hexPart  = sizeLine.components(separatedBy: ";").first ?? sizeLine
-
-            guard let chunkSize = Int(hexPart, radix: 16) else { break }
-            if chunkSize == 0 { break }
-
-            let chunkStart = lineEnd.upperBound
-            let chunkEnd   = data.index(chunkStart, offsetBy: chunkSize, limitedBy: data.endIndex) ?? data.endIndex
-
-            result.append(data[chunkStart..<chunkEnd])
-            index = data.index(chunkEnd, offsetBy: 2, limitedBy: data.endIndex) ?? data.endIndex
-        }
-
-        return result
     }
 
     private func sendRequest(_ httpRequest: String, timeout: Int? = nil) throws -> Data {
@@ -324,7 +244,7 @@ class DockerClient {
         }
     }
 
-    private nonisolated static func statusCode(inHead head: String) -> Int {
+    nonisolated static func statusCode(inHead head: String) -> Int {
         let statusLine = head.components(separatedBy: "\r\n").first ?? ""
         return Int(statusLine.split(separator: " ").dropFirst().first ?? "") ?? 0
     }
@@ -336,9 +256,10 @@ class DockerClient {
         let head      = String(data: raw[..<separator.lowerBound], encoding: .utf8) ?? ""
         let rawBody   = Data(raw[separator.upperBound...])
         let isChunked = head.lowercased().contains("transfer-encoding: chunked")
+        var chunked   = ChunkedDecoder()
         return HTTPResponse(
             status: statusCode(inHead: head),
-            body: isChunked ? decodeChunked(rawBody) : rawBody
+            body: isChunked ? chunked.decode(rawBody) : rawBody
         )
     }
 

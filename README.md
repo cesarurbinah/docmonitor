@@ -16,7 +16,7 @@
 
 - **Containers:** list, start, stop and delete.
 - **Console:** open a terminal inside a container from the menu bar.
-- **Images:** list, pull, delete and build from a Dockerfile.
+- **Images:** list, pull (`latest` when no tag is given), delete and build from a Dockerfile.
 - **Container creation:** create a container straight from an image.
 - **Docker Compose:** `up` and `down` projects, add them manually, and keep them between launches (optional).
 - **Preferences:** refresh interval, launch at login, Docker socket and CLI paths, console shell, default restart policy, visibility of untagged images and stopped containers, and update checks.

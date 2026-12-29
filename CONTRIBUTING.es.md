@@ -41,7 +41,7 @@ Los errores tipográficos, los pasos poco claros y la información que falta en 
 
 ### Difundir el proyecto
 
-Darle una estrella al repositorio y enlazarlo, o enlazar el [último release](https://github.com/cessadev/docmonitor/releases/latest), ayuda mucho. Por favor enlaza el release en lugar de volver a subir la app (consulta [Qué no está permitido](#qué-no-está-permitido)).
+Darle una estrella al repositorio y enlazarlo, o enlazar el [último release](https://github.com/cesarurbinah/docmonitor/releases/latest), ayuda mucho. Por favor enlaza el release en lugar de volver a subir la app (consulta [Qué no está permitido](#qué-no-está-permitido)).
 
 ## Contribuciones de código
 

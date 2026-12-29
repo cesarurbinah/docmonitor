@@ -31,7 +31,7 @@
 
 DocMonitor es de código disponible (*source-available*) y se distribuye **sin notarización de Apple** (consulta [¿Por qué no está notarizada?](#por-qué-no-está-notarizada)). Esto significa que macOS te mostrará una advertencia la primera vez que la abras. Es lo esperado y solo hay que hacerlo una vez.
 
-1. Descarga `DocMonitor-x.y.z.zip` desde el [último release](https://github.com/cessadev/docmonitor/releases/latest).
+1. Descarga `DocMonitor-x.y.z.zip` desde el [último release](https://github.com/cesarurbinah/docmonitor/releases/latest).
 2. *(Opcional)* Verifica la descarga con el SHA-256 publicado en las notas del release:
    ```bash
    shasum -a 256 DocMonitor-x.y.z.zip
@@ -63,7 +63,7 @@ tccutil reset AppleEvents com.cessadev.DocMonitor
 Necesitas Xcode 26 o posterior.
 
 ```bash
-git clone https://github.com/cessadev/docmonitor.git
+git clone https://github.com/cesarurbinah/docmonitor.git
 cd docmonitor
 open DocMonitor.xcodeproj
 ```

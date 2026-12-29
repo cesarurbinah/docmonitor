@@ -8,7 +8,7 @@ body:
       value: |
         Thanks for taking the time to report a bug. You can write in English or Spanish.
 
-        Please search the [existing issues](https://github.com/cessadev/docmonitor/issues) first, and remove anything sensitive (container names, environment variables, registry credentials) from what you post.
+        Please search the [existing issues](https://github.com/cesarurbinah/docmonitor/issues) first, and remove anything sensitive (container names, environment variables, registry credentials) from what you post.
   - type: input
     id: version
     attributes:

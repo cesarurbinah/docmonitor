@@ -41,7 +41,7 @@ Typos, unclear steps and missing information in the README or in this file are w
 
 ### Spread the word
 
-Starring the repository and linking to it or to the [latest release](https://github.com/cessadev/docmonitor/releases/latest) helps a lot. Please link to the release instead of re-uploading the app (see [What is not allowed](#what-is-not-allowed)).
+Starring the repository and linking to it or to the [latest release](https://github.com/cesarurbinah/docmonitor/releases/latest) helps a lot. Please link to the release instead of re-uploading the app (see [What is not allowed](#what-is-not-allowed)).
 
 ## Code contributions
 

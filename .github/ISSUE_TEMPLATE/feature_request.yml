@@ -8,7 +8,7 @@ body:
       value: |
         Suggestions are welcome, and you can write in English or Spanish. The author decides what fits the project, so there is no guarantee that a suggestion will be implemented.
 
-        If you would like to contribute the code yourself, please read the [contributing guide](https://github.com/cessadev/docmonitor/blob/main/CONTRIBUTING.md) first: because of the license, code contributions need prior agreement.
+        If you would like to contribute the code yourself, please read the [contributing guide](https://github.com/cesarurbinah/docmonitor/blob/main/CONTRIBUTING.md) first: because of the license, code contributions need prior agreement.
   - type: textarea
     id: problem
     attributes:

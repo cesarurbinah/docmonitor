@@ -6,9 +6,9 @@ import UniformTypeIdentifiers
 class ComposeViewModel {
 
     var projects: [DockerComposeProject] = []
-    var error: String?
     var isLoadingProjectId: UUID?
     
+    private let actionErrors = ActionErrorStore.shared
     private let dockerClient = DockerClient.shared
 
     // filePath -> real Compose project name (known only while the project has containers)
@@ -78,14 +78,14 @@ class ComposeViewModel {
     @MainActor
     func up(_ project: DockerComposeProject) async {
         isLoadingProjectId = project.id
-        error = nil
+        actionErrors.message = nil
         NSApp.setActivationPolicy(.regular)
 
         let service = composeService
         do {
             try await runBlocking { try service.up(project: project) }
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
         }
 
         try? await Task.sleep(nanoseconds: DockerSettleDelay.composeUp)
@@ -97,13 +97,13 @@ class ComposeViewModel {
     @MainActor
     func down(_ project: DockerComposeProject) async {
         isLoadingProjectId = project.id
-        error = nil
+        actionErrors.message = nil
 
         let service = composeService
         do {
             try await runBlocking { try service.down(project: project) }
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
         }
 
         try? await Task.sleep(nanoseconds: DockerSettleDelay.composeDown)

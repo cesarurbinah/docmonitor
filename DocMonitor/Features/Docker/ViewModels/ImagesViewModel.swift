@@ -10,6 +10,7 @@ class ImagesViewModel {
     var isPulling: Bool      = false
     var pullSuccess: Bool    = false
 
+    private let actionErrors = ActionErrorStore.shared
     private let dockerClient = DockerClient.shared
 
     @MainActor
@@ -31,7 +32,7 @@ class ImagesViewModel {
         isPulling    = true
         pullProgress = "Connecting..."
         pullSuccess  = false
-        error        = nil
+        actionErrors.message = nil
 
         do {
             try await dockerClient.pullImage(name: name) { [weak self] message in
@@ -44,7 +45,7 @@ class ImagesViewModel {
             pullSuccess  = true
             await refresh()
         } catch {
-            self.error   = error.localizedDescription
+            actionErrors.message = error.localizedDescription
             pullProgress = ""
             isPulling    = false
         }
@@ -52,12 +53,13 @@ class ImagesViewModel {
 
     @MainActor
     func delete(_ image: DockerImage) async {
+        actionErrors.message = nil
         do {
             try await dockerClient.deleteImage(id: image.id)
             try? await Task.sleep(nanoseconds: DockerSettleDelay.listMutation)
             await refresh()
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
         }
     }
 }

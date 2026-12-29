@@ -67,6 +67,8 @@
 		DC0F30000000000000010002 /* LineBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000002 /* LineBuffer.swift */; };
 		DC0F30000000000000010003 /* LineBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000003 /* LineBufferTests.swift */; };
 		DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000004 /* RunBlockingTests.swift */; };
+		DC0F40000000000000010001 /* ActionErrorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F40000000000000000001 /* ActionErrorStore.swift */; };
+		DC0F40000000000000010002 /* ComposeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F40000000000000000002 /* ComposeServiceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -143,6 +145,8 @@
 		DC0F30000000000000000002 /* LineBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineBuffer.swift; sourceTree = "<group>"; };
 		DC0F30000000000000000003 /* LineBufferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineBufferTests.swift; sourceTree = "<group>"; };
 		DC0F30000000000000000004 /* RunBlockingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunBlockingTests.swift; sourceTree = "<group>"; };
+		DC0F40000000000000000001 /* ActionErrorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionErrorStore.swift; sourceTree = "<group>"; };
+		DC0F40000000000000000002 /* ComposeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeServiceTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -184,6 +188,7 @@
 				DC0F20000000000000000005 /* PullStreamDecoderTests.swift */,
 				DC0F30000000000000000004 /* RunBlockingTests.swift */,
 				DC0F30000000000000000003 /* LineBufferTests.swift */,
+				DC0F40000000000000000002 /* ComposeServiceTests.swift */,
 				DC0F20000000000000000004 /* ImageReferenceTests.swift */,
 			);
 			path = DocMonitorTests;
@@ -356,6 +361,7 @@
 				DBD6B56E3046718D00C8E719 /* ComposeViewModel.swift */,
 				DBD6B51B304345BF00C8E719 /* ImagesViewModel.swift */,
 				DBD6B4EA3042860400C8E719 /* ContainersViewModel.swift */,
+				DC0F40000000000000000001 /* ActionErrorStore.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -468,6 +474,7 @@
 				DC0F20000000000000010005 /* PullStreamDecoderTests.swift in Sources */,
 				DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */,
 				DC0F30000000000000010003 /* LineBufferTests.swift in Sources */,
+				DC0F40000000000000010002 /* ComposeServiceTests.swift in Sources */,
 				DC0F20000000000000010004 /* ImageReferenceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -510,6 +517,7 @@
 				DBD6B50230428BC800C8E719 /* ServiceRow.swift in Sources */,
 				DBD6B5DD30647A6600C8E719 /* DockerCLILocator.swift in Sources */,
 				DBD6B5123042944500C8E719 /* ContainersViewModel.swift in Sources */,
+				DC0F40000000000000010001 /* ActionErrorStore.swift in Sources */,
 				DBD6B5133042944500C8E719 /* ContainersView.swift in Sources */,
 				DBD6B56B3046711700C8E719 /* DockerCompose.swift in Sources */,
 				DBD6B50430428BC800C8E719 /* DockerError.swift in Sources */,

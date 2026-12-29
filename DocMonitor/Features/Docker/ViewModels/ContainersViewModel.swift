@@ -12,6 +12,7 @@ class ContainersViewModel {
         Set(containers.map { $0.imageId })
     }
 
+    private let actionErrors = ActionErrorStore.shared
     private let dockerClient    = DockerClient.shared
     private let terminalService = TerminalService()
 
@@ -33,6 +34,7 @@ class ContainersViewModel {
 
     @MainActor
     func toggle(_ container: DockerContainer) async {
+        actionErrors.message = nil
         do {
             if container.isRunning {
                 try await dockerClient.stopContainer(id: container.id)
@@ -42,18 +44,19 @@ class ContainersViewModel {
             try? await Task.sleep(nanoseconds: DockerSettleDelay.containerStateChange)
             await refresh()
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
         }
     }
     
     @MainActor
     func delete(_ container: DockerContainer) async {
+        actionErrors.message = nil
         do {
             try await dockerClient.deleteContainer(id: container.id)
             try? await Task.sleep(nanoseconds: DockerSettleDelay.listMutation)
             await refresh()
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
         }
     }
     
@@ -75,6 +78,7 @@ class ContainersViewModel {
             return (false, "A container named '\(trimmed)' already exists")
         }
 
+        actionErrors.message = nil
         do {
             try await dockerClient.createContainer(
                 name: trimmed,
@@ -87,17 +91,18 @@ class ContainersViewModel {
             await refresh()
             return (true, nil)
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
             return (false, nil)
         }
     }
     
     @MainActor
     func openTerminal(for container: DockerContainer) {
+        actionErrors.message = nil
         do {
             try terminalService.openShell(containerName: container.displayName)
         } catch {
-            self.error = error.localizedDescription
+            actionErrors.message = error.localizedDescription
         }
     }
     

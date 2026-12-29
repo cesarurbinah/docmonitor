@@ -40,6 +40,7 @@ struct ComposeProjectRow: View {
                 .font(AppFont.body)
                 .lineLimit(1)
                 .truncationMode(.tail)
+                .help(project.filePath)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .layoutPriority(-1)
 

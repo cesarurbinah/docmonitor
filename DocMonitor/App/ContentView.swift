@@ -11,6 +11,7 @@ struct ContentView: View {
     @State private var composeVM                   = ComposeViewModel()
     @State private var isComposeBusy               = false
     @State private var buildVM                     = BuildViewModel()
+    private let actionErrors                       = ActionErrorStore.shared
     
     @AppStorage("imagesExpanded") private var imagesExpanded = false
     @AppStorage("pullExpanded")   private var pullExpanded   = false
@@ -146,21 +147,12 @@ struct ContentView: View {
                     }
                 )
 
-                // Error
-                if let error = containersVM.error ?? imagesVM.error {
-                    HStack(spacing: 6) {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
-                            .font(.caption)
-                        Text(error)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                    }
-                    .padding(10)
-                    .cardSurface()
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 6)
+                // Errors: a failed action stays until dismissed; list errors clear on the next good refresh
+                if let message = actionErrors.message {
+                    errorBanner(message) { actionErrors.message = nil }
+                }
+                if let message = containersVM.error ?? imagesVM.error {
+                    errorBanner(message)
                 }
 
                 // Footer
@@ -238,6 +230,35 @@ struct ContentView: View {
                 refresh()
             }
         }
+    }
+
+    private func errorBanner(_ message: String, onDismiss: (() -> Void)? = nil) -> some View {
+        HStack(alignment: .top, spacing: 6) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+                .font(.caption)
+            Text(message)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(4)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+                .help(message)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let onDismiss {
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Dismiss error")
+            }
+        }
+        .padding(10)
+        .cardSurface()
+        .padding(.horizontal, 12)
+        .padding(.bottom, 6)
     }
 
     private func refresh() {

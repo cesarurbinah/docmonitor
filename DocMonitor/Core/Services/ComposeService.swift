@@ -5,27 +5,58 @@ nonisolated final class ComposeService: Sendable {
 
     static let shared = ComposeService()
 
+    // Names `docker compose` discovers on its own, in its order of preference
+    private static let defaultFileNames  = ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"]
+    private static let overrideFileNames = [
+        "compose.override.yml", "compose.override.yaml",
+        "docker-compose.override.yml", "docker-compose.override.yaml",
+    ]
+
     func up(project: DockerComposeProject) throws {
-        let projectDir = URL(fileURLWithPath: project.filePath)
-            .deletingLastPathComponent().path
-        try runCompose(args: ["compose", "up", "-d"], workingDirectory: projectDir)
+        try runCompose(["up", "-d"], filePath: project.filePath)
     }
 
     func down(project: DockerComposeProject) throws {
-        let projectDir = URL(fileURLWithPath: project.filePath)
-            .deletingLastPathComponent().path
-        try runCompose(args: ["compose", "down"], workingDirectory: projectDir)
+        try runCompose(["down"], filePath: project.filePath)
+    }
+
+    // Without -f, Compose picks a default-named file instead of the chosen one. With -f it stops
+    // loading overrides, so a default-named file gets its override added back, as the CLI would
+    static func arguments(
+        _ command: [String],
+        filePath: String,
+        fileExists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }
+    ) -> [String] {
+        let file      = URL(fileURLWithPath: filePath)
+        let directory = file.deletingLastPathComponent()
+        var files     = [filePath]
+
+        if defaultFileNames.contains(file.lastPathComponent),
+           let override = overrideFileNames.map({ directory.appendingPathComponent($0).path }).first(where: fileExists) {
+            files.append(override)
+        }
+        return ["compose"] + files.flatMap { ["-f", $0] } + command
+    }
+
+    // Compose writes progress and errors to stderr; the cause is at the end
+    static func errorSummary(_ output: String) -> String {
+        output
+            .split(whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .suffix(3)
+            .joined(separator: "\n")
     }
 
     @discardableResult
-    private func runCompose(args: [String], workingDirectory: String) throws -> Data {
+    private func runCompose(_ command: [String], filePath: String) throws -> Data {
         let process = Process()
         let outPipe = Pipe()
         let errPipe = Pipe()
 
         process.executableURL       = URL(fileURLWithPath: DockerCLILocator.executablePath)
-        process.arguments           = args
-        process.currentDirectoryURL = URL(fileURLWithPath: workingDirectory)
+        process.arguments           = Self.arguments(command, filePath: filePath)
+        process.currentDirectoryURL = URL(fileURLWithPath: filePath).deletingLastPathComponent()
         process.standardOutput      = outPipe
         process.standardError       = errPipe
 
@@ -59,8 +90,10 @@ nonisolated final class ComposeService: Sendable {
 
         // If exit code is non-zero, surface the stderr message
         if process.terminationStatus != 0 {
-            let errMsg = String(data: errorData, encoding: .utf8) ?? "Unknown error"
-            throw ComposeError.commandFailed(errMsg.trimmingCharacters(in: .whitespacesAndNewlines))
+            let summary = Self.errorSummary(String(decoding: errorData, as: UTF8.self))
+            throw ComposeError.commandFailed(
+                summary.isEmpty ? "docker compose exited with code \(process.terminationStatus)" : summary
+            )
         }
 
         return outputData

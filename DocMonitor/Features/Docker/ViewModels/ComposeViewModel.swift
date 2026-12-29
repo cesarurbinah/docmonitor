@@ -75,6 +75,23 @@ class ComposeViewModel {
         }
     }
 
+    // Runs when the panel opens or a file is added, not on every refresh: each call spawns the CLI
+    @MainActor
+    func resolveNames() async {
+        let service = composeService
+        for project in projects {
+            let name = try? await runBlocking { service.projectName(for: project) }
+            if let index = projects.firstIndex(where: { $0.id == project.id }) {
+                projects[index].declaredName = name
+            }
+        }
+        sortProjects()
+    }
+
+    private func sortProjects() {
+        projects.sort { $0.displayName.lowercased() < $1.displayName.lowercased() }
+    }
+
     @MainActor
     func up(_ project: DockerComposeProject) async {
         isLoadingProjectId = project.id
@@ -83,7 +100,8 @@ class ComposeViewModel {
 
         let service = composeService
         do {
-            try await runBlocking { try service.up(project: project) }
+            let allProfiles = UserDefaults.standard.bool(forKey: PreferenceKey.composeUpAllProfiles)
+            try await runBlocking { try service.up(project: project, allProfiles: allProfiles) }
         } catch {
             actionErrors.message = error.localizedDescription
         }
@@ -147,8 +165,8 @@ class ComposeViewModel {
 
             Task { @MainActor in
                 self.projects.append(project)
-                self.projects.sort { $0.displayName.lowercased() < $1.displayName.lowercased() }
                 self.persistProjects()
+                await self.resolveNames()
                 await self.refresh()
             }
         }

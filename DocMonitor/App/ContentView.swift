@@ -216,6 +216,7 @@ struct ContentView: View {
             }
             composeVM.persistProjects()
             refresh()
+            Task { await composeVM.resolveNames() }
         }
         .onDisappear {
             isVisible = false

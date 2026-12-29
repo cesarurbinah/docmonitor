@@ -18,7 +18,7 @@
 - **Consola:** abre una terminal dentro de un contenedor desde la barra de menús.
 - **Imágenes:** listar, descargar (pull; `latest` si no indicas tag), eliminar y construir desde un Dockerfile.
 - **Creación de contenedores:** crea un contenedor directamente desde una imagen.
-- **Docker Compose:** `up` y `down` de proyectos, añadirlos manualmente (`up` y `down` usan exactamente el archivo que añadiste) y conservarlos entre sesiones (opcional).
+- **Docker Compose:** `up` y `down` de proyectos, añadirlos manualmente (`up` y `down` usan exactamente el archivo que añadiste; un ajuste opcional inicia todos los perfiles y `down` siempre los elimina todos) y conservarlos entre sesiones (opcional).
 - **Preferencias:** intervalo de actualización, abrir al iniciar sesión, rutas del socket y del CLI de Docker, shell de la consola, política de reinicio por defecto, visibilidad de imágenes sin etiqueta y de contenedores detenidos, y búsqueda de actualizaciones.
 - **Nativa:** desarrollada con Swift y SwiftUI, con el diseño Liquid Glass de macOS 26. Se comunica con Docker directamente a través de su socket Unix, así que no hay Electron ni un runtime adicional.
 

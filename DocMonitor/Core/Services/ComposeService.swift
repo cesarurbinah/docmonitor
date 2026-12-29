@@ -12,12 +12,35 @@ nonisolated final class ComposeService: Sendable {
         "docker-compose.override.yml", "docker-compose.override.yaml",
     ]
 
-    func up(project: DockerComposeProject) throws {
-        try runCompose(["up", "-d"], filePath: project.filePath)
+    // Every profile, so no profiled container is left running behind
+    static let downCommand = ["--profile", "*", "down"]
+
+    static func upCommand(allProfiles: Bool) -> [String] {
+        (allProfiles ? ["--profile", "*"] : []) + ["up", "-d"]
+    }
+
+    func up(project: DockerComposeProject, allProfiles: Bool) throws {
+        try runCompose(Self.upCommand(allProfiles: allProfiles), filePath: project.filePath)
     }
 
     func down(project: DockerComposeProject) throws {
-        try runCompose(["down"], filePath: project.filePath)
+        try runCompose(Self.downCommand, filePath: project.filePath)
+    }
+
+    // The name Compose really uses (COMPOSE_PROJECT_NAME, `name:` or the folder); nil if the file is invalid
+    func projectName(for project: DockerComposeProject) -> String? {
+        guard let output = try? runCompose(["config", "--format", "json"], filePath: project.filePath) else {
+            return nil
+        }
+        return Self.projectName(fromConfig: output)
+    }
+
+    static func projectName(fromConfig output: Data) -> String? {
+        (try? JSONDecoder().decode(ProjectConfig.self, from: output))?.name
+    }
+
+    private nonisolated struct ProjectConfig: Decodable {
+        let name: String
     }
 
     // Without -f, Compose picks a default-named file instead of the chosen one. With -f it stops

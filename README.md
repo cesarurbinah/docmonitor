@@ -18,7 +18,7 @@
 - **Console:** open a terminal inside a container from the menu bar.
 - **Images:** list, pull (`latest` when no tag is given), delete and build from a Dockerfile.
 - **Container creation:** create a container straight from an image.
-- **Docker Compose:** `up` and `down` projects, add them manually (`up` and `down` use exactly the file you added), and keep them between launches (optional).
+- **Docker Compose:** `up` and `down` projects, add them manually (`up` and `down` use exactly the file you added; an optional setting starts every profile, and `down` always removes them all), and keep them between launches (optional).
 - **Preferences:** refresh interval, launch at login, Docker socket and CLI paths, console shell, default restart policy, visibility of untagged images and stopped containers, and update checks.
 - **Native:** built with Swift and SwiftUI, with the macOS 26 Liquid Glass design. It talks to Docker directly through its Unix socket, so there is no Electron and no extra runtime.
 

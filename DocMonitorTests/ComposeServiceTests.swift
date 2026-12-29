@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import DocMonitor
 
@@ -22,5 +23,17 @@ struct ComposeServiceTests {
     @Test func summarizesTheEndOfTheErrorOutput() {
         let output = " Network src Creating\n Network src Created\n\n Container db Starting\nError: port is already allocated\n"
         #expect(ComposeService.errorSummary(output) == "Network src Created\nContainer db Starting\nError: port is already allocated")
+    }
+
+    @Test func startsAllProfilesOnlyWhenAsked() {
+        #expect(ComposeService.upCommand(allProfiles: false) == ["up", "-d"])
+        #expect(ComposeService.upCommand(allProfiles: true) == ["--profile", "*", "up", "-d"])
+        #expect(ComposeService.downCommand == ["--profile", "*", "down"])
+    }
+
+    @Test func readsTheProjectNameFromTheConfig() {
+        let config = Data(#"{"name":"orderflow-full","services":{}}"#.utf8)
+        #expect(ComposeService.projectName(fromConfig: config) == "orderflow-full")
+        #expect(ComposeService.projectName(fromConfig: Data()) == nil)
     }
 }

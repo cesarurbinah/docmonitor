@@ -4,6 +4,7 @@ struct DockerComposeProject: Identifiable {
     let id = UUID()
     let name: String
     let filePath: String
+    var declaredName: String?    // as reported by Compose
     var serviceStatuses: [String: ComposeServiceStatus] = [:]
 
     enum ComposeServiceStatus {
@@ -21,7 +22,7 @@ struct DockerComposeProject: Identifiable {
     }
 
     var displayName: String {
-        URL(fileURLWithPath: filePath)
+        declaredName ?? URL(fileURLWithPath: filePath)
             .deletingLastPathComponent()
             .lastPathComponent
     }

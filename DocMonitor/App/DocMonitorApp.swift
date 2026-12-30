@@ -6,6 +6,10 @@ struct DocMonitorApp: App {
 
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
+    init() {
+        LegacyDefaults.migrate()    // before any view reads its settings
+    }
+
     var body: some Scene {
         MenuBarExtra("DocMonitor", image: "MenuBarIcon") {
             ContentView()

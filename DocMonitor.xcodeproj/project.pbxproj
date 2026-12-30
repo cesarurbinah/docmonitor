@@ -71,6 +71,8 @@
 		DC0F40000000000000010002 /* ComposeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F40000000000000000002 /* ComposeServiceTests.swift */; };
 		DC0F50000000000000010001 /* CappedList.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F50000000000000000001 /* CappedList.swift */; };
 		DC0F50000000000000010002 /* RowCapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F50000000000000000002 /* RowCapTests.swift */; };
+		DC0F60000000000000010001 /* LegacyDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F60000000000000000001 /* LegacyDefaults.swift */; };
+		DC0F60000000000000010002 /* LegacyDefaultsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F60000000000000000002 /* LegacyDefaultsTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -151,6 +153,8 @@
 		DC0F40000000000000000002 /* ComposeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeServiceTests.swift; sourceTree = "<group>"; };
 		DC0F50000000000000000001 /* CappedList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CappedList.swift; sourceTree = "<group>"; };
 		DC0F50000000000000000002 /* RowCapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowCapTests.swift; sourceTree = "<group>"; };
+		DC0F60000000000000000001 /* LegacyDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDefaults.swift; sourceTree = "<group>"; };
+		DC0F60000000000000000002 /* LegacyDefaultsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDefaultsTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -193,6 +197,7 @@
 				DC0F30000000000000000004 /* RunBlockingTests.swift */,
 				DC0F30000000000000000003 /* LineBufferTests.swift */,
 				DC0F50000000000000000002 /* RowCapTests.swift */,
+				DC0F60000000000000000002 /* LegacyDefaultsTests.swift */,
 				DC0F40000000000000000002 /* ComposeServiceTests.swift */,
 				DC0F20000000000000000004 /* ImageReferenceTests.swift */,
 			);
@@ -251,6 +256,7 @@
 				DBD6B5C63057095300C8E719 /* DockerBuildService.swift */,
 				DBD6B56C3046714D00C8E719 /* ComposeService.swift */,
 				DBD6B4E8304285B300C8E719 /* DockerClient.swift */,
+				DC0F60000000000000000001 /* LegacyDefaults.swift */,
 				DC0F30000000000000000002 /* LineBuffer.swift */,
 				DC0F30000000000000000001 /* RunBlocking.swift */,
 				DC0F20000000000000000003 /* PullStreamDecoder.swift */,
@@ -481,6 +487,7 @@
 				DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */,
 				DC0F30000000000000010003 /* LineBufferTests.swift in Sources */,
 				DC0F50000000000000010002 /* RowCapTests.swift in Sources */,
+				DC0F60000000000000010002 /* LegacyDefaultsTests.swift in Sources */,
 				DC0F40000000000000010002 /* ComposeServiceTests.swift in Sources */,
 				DC0F20000000000000010004 /* ImageReferenceTests.swift in Sources */,
 			);
@@ -536,6 +543,7 @@
 				DBD6B50830428BC800C8E719 /* ServicesViewModel.swift in Sources */,
 				DB0A80703096805500A57C5A /* GeneralPreferencesView.swift in Sources */,
 				DBD6B50930428BC800C8E719 /* DockerClient.swift in Sources */,
+				DC0F60000000000000010001 /* LegacyDefaults.swift in Sources */,
 				DC0F30000000000000010002 /* LineBuffer.swift in Sources */,
 				DC0F30000000000000010001 /* RunBlocking.swift in Sources */,
 				DC0F20000000000000010003 /* PullStreamDecoder.swift in Sources */,
@@ -569,7 +577,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cessadev.DocMonitorTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cesarurbinah.DocMonitorTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -589,7 +597,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cessadev.DocMonitorTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cesarurbinah.DocMonitorTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -739,8 +747,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.3.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cessadev.DocMonitor;
+				MARKETING_VERSION = 1.3.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cesarurbinah.DocMonitor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
@@ -774,8 +782,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.3.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cessadev.DocMonitor;
+				MARKETING_VERSION = 1.3.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cesarurbinah.DocMonitor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;

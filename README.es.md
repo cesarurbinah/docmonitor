@@ -55,8 +55,10 @@ La primera vez que abras una consola en un contenedor, macOS preguntará si DocM
 Como la app tiene una firma ad-hoc (ver más abajo), macOS trata cada versión nueva como una app distinta y puede volver a pedir este permiso después de una actualización. Para restablecerlo manualmente:
 
 ```bash
-tccutil reset AppleEvents com.cessadev.DocMonitor
+tccutil reset AppleEvents com.cesarurbinah.DocMonitor
 ```
+
+**Si actualizas desde la 1.3.1 o anterior:** cambió el identificador de la app. Tus ajustes se conservan, pero vuelve a activar *Abrir al iniciar sesión* y acepta el permiso de Terminal cuando lo pida.
 
 ## Compilar desde el código fuente
 

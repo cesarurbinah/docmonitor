@@ -55,8 +55,10 @@ The first time you open a console in a container, macOS asks whether DocMonitor 
 Because the app is signed ad hoc (see below), macOS treats every new version as a different app and may ask for this permission again after an update. To reset it manually:
 
 ```bash
-tccutil reset AppleEvents com.cessadev.DocMonitor
+tccutil reset AppleEvents com.cesarurbinah.DocMonitor
 ```
+
+**Upgrading from 1.3.1 or earlier:** the bundle identifier changed. Your settings are kept, but turn *Launch at login* on again and accept the Terminal permission when asked.
 
 ## Build from source
 

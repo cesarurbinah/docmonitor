@@ -69,6 +69,8 @@
 		DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F30000000000000000004 /* RunBlockingTests.swift */; };
 		DC0F40000000000000010001 /* ActionErrorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F40000000000000000001 /* ActionErrorStore.swift */; };
 		DC0F40000000000000010002 /* ComposeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F40000000000000000002 /* ComposeServiceTests.swift */; };
+		DC0F50000000000000010001 /* CappedList.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F50000000000000000001 /* CappedList.swift */; };
+		DC0F50000000000000010002 /* RowCapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0F50000000000000000002 /* RowCapTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -147,6 +149,8 @@
 		DC0F30000000000000000004 /* RunBlockingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunBlockingTests.swift; sourceTree = "<group>"; };
 		DC0F40000000000000000001 /* ActionErrorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionErrorStore.swift; sourceTree = "<group>"; };
 		DC0F40000000000000000002 /* ComposeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeServiceTests.swift; sourceTree = "<group>"; };
+		DC0F50000000000000000001 /* CappedList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CappedList.swift; sourceTree = "<group>"; };
+		DC0F50000000000000000002 /* RowCapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowCapTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -188,6 +192,7 @@
 				DC0F20000000000000000005 /* PullStreamDecoderTests.swift */,
 				DC0F30000000000000000004 /* RunBlockingTests.swift */,
 				DC0F30000000000000000003 /* LineBufferTests.swift */,
+				DC0F50000000000000000002 /* RowCapTests.swift */,
 				DC0F40000000000000000002 /* ComposeServiceTests.swift */,
 				DC0F20000000000000000004 /* ImageReferenceTests.swift */,
 			);
@@ -320,6 +325,7 @@
 				DBD6B4ED3042865200C8E719 /* SectionLabel.swift */,
 				DBB0E50C30A77B140067CE9D /* CenterUnderStatusItem.swift */,
 				DB85982230B8E7F50055A687 /* CardSurface.swift */,
+				DC0F50000000000000000001 /* CappedList.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -474,6 +480,7 @@
 				DC0F20000000000000010005 /* PullStreamDecoderTests.swift in Sources */,
 				DC0F30000000000000010004 /* RunBlockingTests.swift in Sources */,
 				DC0F30000000000000010003 /* LineBufferTests.swift in Sources */,
+				DC0F50000000000000010002 /* RowCapTests.swift in Sources */,
 				DC0F40000000000000010002 /* ComposeServiceTests.swift in Sources */,
 				DC0F20000000000000010004 /* ImageReferenceTests.swift in Sources */,
 			);
@@ -510,6 +517,7 @@
 				DBD6B5293043498600C8E719 /* DockerImage.swift in Sources */,
 				DC0F20000000000000010001 /* ImageReference.swift in Sources */,
 				DB85982330B8E7F50055A687 /* CardSurface.swift in Sources */,
+				DC0F50000000000000010001 /* CappedList.swift in Sources */,
 				DB0A80743096D50300A57C5A /* DockerEnvironment.swift in Sources */,
 				DBD6B4FD3042894200C8E719 /* DocMonitorApp.swift in Sources */,
 				DBD6B50030428BC800C8E719 /* ContainerRow.swift in Sources */,

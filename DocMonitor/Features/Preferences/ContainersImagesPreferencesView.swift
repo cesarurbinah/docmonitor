@@ -5,6 +5,7 @@ struct ContainersImagesPreferencesView: View {
     @AppStorage(RestartPolicy.defaultsKey)           private var defaultRestartPolicy  = RestartPolicy.no
     @AppStorage(PreferenceKey.showUntaggedImages)    private var showUntaggedImages    = false
     @AppStorage(PreferenceKey.showStoppedContainers) private var showStoppedContainers = PreferenceDefault.showStoppedContainers
+    @AppStorage(PreferenceKey.collapseContainersWithImages) private var collapseContainers = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -13,6 +14,17 @@ struct ContainersImagesPreferencesView: View {
                 description: "Include stopped containers in the list. When off, only running containers are shown; stopped ones still exist in Docker."
             ) {
                 Toggle("Show stopped containers", isOn: $showStoppedContainers)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+            }
+
+            Divider()
+
+            PreferenceRow(
+                title: "Hide containers when images are open",
+                description: "With more than five containers, hide that section and show the full image list. When off, both lists scroll."
+            ) {
+                Toggle("Hide containers when images are open", isOn: $collapseContainers)
                     .labelsHidden()
                     .toggleStyle(.switch)
             }

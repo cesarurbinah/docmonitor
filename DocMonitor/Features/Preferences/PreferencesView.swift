@@ -4,6 +4,7 @@ import AppKit
 enum PreferenceKey {
     static let alwaysExpandImages    = "alwaysExpandImages"
     static let composeUpAllProfiles  = "composeUpAllProfiles"
+    static let collapseContainersWithImages = "collapseContainersWithImages"
     static let refreshInterval       = "refreshInterval"
     static let showUntaggedImages    = "showUntaggedImages"
     static let showStoppedContainers = "showStoppedContainers"

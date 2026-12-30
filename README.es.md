@@ -14,7 +14,7 @@
 
 ## Características
 
-- **Contenedores:** listar, iniciar, detener y eliminar.
+- **Contenedores:** listar, iniciar, detener y eliminar. Las listas largas usan scroll al abrir las imágenes; si lo prefieres, la sección de contenedores se oculta.
 - **Consola:** abre una terminal dentro de un contenedor desde la barra de menús.
 - **Imágenes:** listar, descargar (pull; `latest` si no indicas tag), eliminar y construir desde un Dockerfile.
 - **Creación de contenedores:** crea un contenedor directamente desde una imagen.

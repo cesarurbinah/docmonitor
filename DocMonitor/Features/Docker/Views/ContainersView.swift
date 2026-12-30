@@ -8,41 +8,43 @@ struct ContainersView: View {
     let onToggle: (DockerContainer) async -> Void
     let onDelete: (DockerContainer) async -> Void
     let onOpenTerminal: (DockerContainer) -> Void
+    let isImagesOpen: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             SectionLabel(title: "Docker Containers")
                 .padding(.vertical, 4)
 
-            VStack(spacing: 2) {
-                ForEach(containers) { container in
-                    let isLocked: Bool = {
-                        guard let locked = lockedComposeProject,
-                              let containerProject = container.composeProject else {
-                            return false
-                        }
-                        return containerProject.lowercased() == locked
-                    }()
+            CappedList(rowCount: containers.count, isCapped: isImagesOpen) {
+                VStack(spacing: 2) {
+                    ForEach(containers) { container in
+                        let isLocked: Bool = {
+                            guard let locked = lockedComposeProject,
+                                  let containerProject = container.composeProject else {
+                                return false
+                            }
+                            return containerProject.lowercased() == locked
+                        }()
                     
-                    // Trash locked when container belongs to an active compose project
-                    let isDeleteLocked: Bool = {
-                        guard let containerProject = container.composeProject else {
-                            return false
-                        }
-                        return activeComposeProjects.contains(containerProject.lowercased())
-                    }()
+                        // Trash locked when container belongs to an active compose project
+                        let isDeleteLocked: Bool = {
+                            guard let containerProject = container.composeProject else {
+                                return false
+                            }
+                            return activeComposeProjects.contains(containerProject.lowercased())
+                        }()
                     
-                    ContainerRow(
-                        container: container,
-                        isLocked: isLocked,
-                        isDeleteLocked: isDeleteLocked,
-                        onToggle: { await onToggle(container) },
-                        onDelete: { await onDelete(container) },
-                        onOpenTerminal: { onOpenTerminal(container) }
-                    )
+                        ContainerRow(
+                            container: container,
+                            isLocked: isLocked,
+                            isDeleteLocked: isDeleteLocked,
+                            onToggle: { await onToggle(container) },
+                            onDelete: { await onDelete(container) },
+                            onOpenTerminal: { onOpenTerminal(container) }
+                        )
+                    }
                 }
             }
-            .cardSurface()
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 6)

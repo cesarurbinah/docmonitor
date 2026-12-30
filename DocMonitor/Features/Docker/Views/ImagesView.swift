@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ImagesView: View {
 
+    let showsFullList: Bool
     let images: [DockerImage]
     let lockedImageIds: Set<String>
     let count: Int
@@ -32,16 +33,7 @@ struct ImagesView: View {
                     Spacer()
 
                     HStack(spacing: 6) {
-                        Text("\(count)")
-                            .font(AppFont.caption)
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(
-                                Capsule()
-                                    .fill(.white.opacity(0.12))
-                                    .strokeBorder(.white.opacity(0.18), lineWidth: 0.5)
-                            )
+                        CountBadge(count: count)
 
                         Image(systemName: "chevron.right")
                             .font(AppFont.micro)
@@ -58,57 +50,59 @@ struct ImagesView: View {
 
             if isExpanded {
                 if !images.isEmpty {
-                    VStack(spacing: 0) {
-                        Spacer().frame(height: 2)
-                        ForEach(images) { image in
-                            let isSelected     = selectedImage?.id == image.id
-                            let isDeleteLocked = lockedImageIds.contains(image.id)
+                    // The create form lives in this list, so no cap while an image is selected
+                    CappedList(rowCount: images.count, isCapped: !showsFullList && selectedImage == nil) {
+                        VStack(spacing: 0) {
+                            Spacer().frame(height: 2)
+                            ForEach(images) { image in
+                                let isSelected     = selectedImage?.id == image.id
+                                let isDeleteLocked = lockedImageIds.contains(image.id)
 
-                            if selectedImage == nil || isSelected {
-                                ImageRow(
-                                    image: image,
-                                    isSelected: isSelected,
-                                    isDeleteLocked: isDeleteLocked,
-                                    onDelete: {
-                                        await onDelete(image)
-                                    },
-                                    onSelect: {
-                                        withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
-                                            if isSelected {
-                                                selectedImage = nil
-                                            } else {
-                                                selectedImage = image
-                                            }
-                                        }
-                                    }
-                                )
-                                .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
-
-                                if isSelected {
-                                    Divider()
-                                        .padding(.horizontal, 8)
-
-                                    CreateContainerView(
-                                        imageName: image.reference,
-                                        onCreate: { name, ports, envVars, restartPolicy in
-                                            await onCreateContainer(image, name, ports, envVars, restartPolicy)
+                                if selectedImage == nil || isSelected {
+                                    ImageRow(
+                                        image: image,
+                                        isSelected: isSelected,
+                                        isDeleteLocked: isDeleteLocked,
+                                        onDelete: {
+                                            await onDelete(image)
                                         },
-                                        onDismiss: {
+                                        onSelect: {
                                             withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
-                                                selectedImage = nil
+                                                if isSelected {
+                                                    selectedImage = nil
+                                                } else {
+                                                    selectedImage = image
+                                                }
                                             }
                                         }
                                     )
-                                    .padding(.horizontal, 4)
-                                    .padding(.bottom, 6)
                                     .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
+
+                                    if isSelected {
+                                        Divider()
+                                            .padding(.horizontal, 8)
+
+                                        CreateContainerView(
+                                            imageName: image.reference,
+                                            onCreate: { name, ports, envVars, restartPolicy in
+                                                await onCreateContainer(image, name, ports, envVars, restartPolicy)
+                                            },
+                                            onDismiss: {
+                                                withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
+                                                    selectedImage = nil
+                                                }
+                                            }
+                                        )
+                                        .padding(.horizontal, 4)
+                                        .padding(.bottom, 6)
+                                        .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
+                                    }
                                 }
                             }
+                            Spacer().frame(height: 4)
                         }
-                        Spacer().frame(height: 4)
+                        .animation(.spring(duration: 0.4, bounce: 0.1), value: images.count)
                     }
-                    .animation(.spring(duration: 0.4, bounce: 0.1), value: images.count)
-                    .cardSurface()
                     .transition(.opacity)
                 }
                 

@@ -14,7 +14,7 @@
 
 ## Features
 
-- **Containers:** list, start, stop and delete.
+- **Containers:** list, start, stop and delete. Long lists scroll while images are open; optionally, the containers section hides instead.
 - **Console:** open a terminal inside a container from the menu bar.
 - **Images:** list, pull (`latest` when no tag is given), delete and build from a Dockerfile.
 - **Container creation:** create a container straight from an image.

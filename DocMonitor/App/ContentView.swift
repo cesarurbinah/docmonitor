@@ -20,10 +20,16 @@ struct ContentView: View {
     
     @Environment(\.openWindow) private var openWindow
     @AppStorage(PreferenceKey.alwaysExpandImages) private var alwaysExpandImages = false
+    @AppStorage(PreferenceKey.collapseContainersWithImages) private var collapseContainersWithImages = false
     
     // The full list still drives image locks and name checks; this only affects what is shown
     private var visibleContainers: [DockerContainer] {
         showStoppedContainers ? containersVM.containers : containersVM.containers.filter(\.isRunning)
+    }
+
+    // With the preference on, a long container list gives all its space to the images
+    private var hidesContainers: Bool {
+        imagesExpanded && collapseContainersWithImages && visibleContainers.count > RowCap.rows
     }
 
     var body: some View {
@@ -56,7 +62,7 @@ struct ContentView: View {
                 
                 if !buildExpanded && !pullExpanded {
                     // Containers
-                    if !visibleContainers.isEmpty {
+                    if !visibleContainers.isEmpty && !hidesContainers {
                         ContainersView(
                             containers: visibleContainers,
                             lockedComposeProject: composeVM.lockedComposeProject,
@@ -69,7 +75,8 @@ struct ContentView: View {
                                 await containersVM.delete(container)
                                 composeVM.apply(containersVM.containers)
                             },
-                            onOpenTerminal: { container in containersVM.openTerminal(for: container) }
+                            onOpenTerminal: { container in containersVM.openTerminal(for: container) },
+                            isImagesOpen: imagesExpanded
                         )
                         .transition(.opacity.combined(with: .move(edge: .top)))
                     }
@@ -98,6 +105,7 @@ struct ContentView: View {
 
                 // Images
                 ImagesView(
+                    showsFullList: hidesContainers,
                     images: imagesVM.images,
                     lockedImageIds: containersVM.imageIdsInUse,
                     count: imagesVM.images.count,
